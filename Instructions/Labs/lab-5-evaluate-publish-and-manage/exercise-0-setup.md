@@ -58,6 +58,8 @@ Check the imported multi-agent state and connections before running the 15-item 
 
 1. Follow [Import the sample Dataverse rows](../environment-setup/import-sample-data.md). Verify that the Dataverse tables contain seven **Orders**, five **Customer Records**, and six **Products** rows; import only missing sets of rows.
 
+1. [Check the Returns Reason column limit](../lab-2-add-workflows-to-agent/exercise-0-setup.md#configure-the-returns-reason-column) before running the return workflow.
+
 1. Confirm the orchestrator has its skills, Dataverse tools, Outlook tool, Work IQ tool and workflows. Confirm **Fulfillment agent** is connected, has a dataverse lookup tool for **Products**, and owns **Create shipment request**. Work IQ access and other connections might need target-tenant sign-in; don't assume they are usable merely because the tools appear.
 
 1. Open each imported workflow and check its connections, Dataverse environment and table selections, and approval or email recipients. In particular, check that **Create shipment request** uses the **Shipment Email Recipient** variable and that its value is an approved test mailbox in this environment. If the import didn't prompt for a value, set one in the target solution and confirm it is effective before enabling or invoking the flow. Reconnect, save, and publish changes as needed.

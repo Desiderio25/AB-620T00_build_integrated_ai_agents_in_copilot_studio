@@ -58,6 +58,8 @@ Check the orchestrator and product catalog before creating the Fulfillment agent
 
 1. Follow [Import the sample Dataverse rows](../environment-setup/import-sample-data.md) to import any missing sample rows. Verify that the Dataverse tables contain seven **Orders**, five **Customer Records**, and six **Products** rows; import only missing sets of rows. Don't reimport data that's already present. The **Returns** table can be empty.
 
+1. [Check the Returns Reason column limit](../lab-2-add-workflows-to-agent/exercise-0-setup.md#configure-the-returns-reason-column) before running the return workflow.
+
 1. Confirm the orchestrator has the `product-troubleshooting` and `faq-lookup` skills. In the **Tools** section, check that **Send ad-hoc email**, **Work IQ**, **Create return authorization**, **Approve refund request**, **List Orders**, and **List Customer Records** are attached. Work IQ requires access and a connection in the target tenant; if it doesn't load, flag the gap rather than assuming it transferred with the ZIP.
 
 1. Review the imported tools and workflows for sign-in connections and Dataverse environment and table selections. Confirm email and approval recipients are approved for testing. Reconnect, save, and publish changes as needed **before** invoking any workflow.
