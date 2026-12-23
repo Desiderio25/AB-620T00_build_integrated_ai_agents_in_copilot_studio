@@ -196,4 +196,6 @@ Test the flow end-to-end from the agent's **Preview** tab. The agent picks a too
     - A confirmation email arrives in the tenant inbox.
     - A new row exists in the **Returns** table with the values the agent passed.
 
+1. Test again with a detailed reason, such as: `The blender motor stopped working after two uses, and the blades no longer turn even though the power light comes on. The customer would like a replacement rather than a refund.` Use your tenant email and order `9876`. In the Power Automate run details, check that the `reason` passed to the workflow is more than 100 characters. If the agent shortened it, retry with an explicit request to preserve the full reason. Confirm the row, confirmation email, and agent response are created successfully.
+
 You've authored a workflow, wired its inputs and outputs, published it, and attached it to the agent as a tool. In the next exercise, you layer a human-in-the-loop refund-approval flow on top.

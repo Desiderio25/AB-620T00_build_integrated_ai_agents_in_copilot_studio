@@ -25,7 +25,7 @@ Check the column **Schema name** under **Advanced options** before saving. It mu
 | --- | --- | --- |
 | Customer email | Single line of text | Email format |
 | Order ID | Single line of text | Text format |
-| Reason | Single line of text | Text format; maximum 500 characters |
+| Reason | Single line of text | Text format; maximum 1,000 characters |
 | Condition | Single line of text | Text format; maximum 200 characters |
 | Expected refund | Whole number | No additional settings |
 | Status | Choice | Authorized, Approved, Rejected, Escalated |

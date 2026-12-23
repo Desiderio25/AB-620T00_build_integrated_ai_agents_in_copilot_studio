@@ -100,6 +100,8 @@ Confirm that everything is in place before you author workflows. If something's 
 
 1. Open the **Returns** table. Confirm that the primary column is **Authorization number** and that the table has seven other columns: **Customer email**, **Order ID**, **Reason**, **Condition**, **Expected refund**, **Status**, and **Approved by**. It starts with no rows. The first workflow you author writes the first row.
 
+1. [Check the Reason column limit](#configure-the-returns-reason-column) before authoring the return workflow.
+
 1. Open the **Orders** table and confirm it has seven sample rows, including order **9876** for `priya@contoso.com`.
 
 1. Open **Customer Records** and confirm it has five sample rows, including `priya@contoso.com` with preferred channel **Email** and loyalty tier **Gold**.
@@ -108,5 +110,16 @@ Confirm that everything is in place before you author workflows. If something's 
 
 > [!NOTE]
 > The first time you use a connector (**Office 365 Outlook**, **Microsoft Dataverse**, or **Approvals**) in this environment, Power Automate prompts you to sign in and asks for an optional **display name** for the connection. Leave the display name blank so that Power Automate names it, or enter a short name like `Outlook - AB-620`. This prompt appears once per connector for each user in an environment. If it doesn't appear when you configure an action later in this lab, the connection already exists.
+
+### Configure the Returns Reason column
+
+The starter solutions set **Reason** (`sup_reason`) to 100 characters, which can be too short for an agent-generated return description. Check this setting whether you imported a starter or are using an existing table.
+
+1. Open [Power Apps](https://make.powerapps.com) and select the lab's Power Platform environment.
+1. Select **Tables** > **Returns** > **Columns**, then open **Reason** (`sup_reason`).
+1. If **Maximum character count** is less than `1000`, change it to `1000`. Don't reduce an existing higher limit.
+1. Select **Save**, and **Publish** if prompted, before using **Create return authorization**.
+
+The column still has a maximum length. If a reason exceeds the configured limit, shorten it before submitting the request. A length validation failure in **Add a new row** can surface in Copilot Studio as HTTP 502; check the Power Automate run details for the underlying error.
 
 You've confirmed the agent, table definitions, and sample rows needed for Lab 2. In the next exercise, you author the return-request workflow.
